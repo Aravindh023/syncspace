@@ -2,17 +2,17 @@ FROM node:18-alpine
 
 WORKDIR /app
 
-# Copy backend package files
-COPY backend/package*.json ./
+# Copy package files
+COPY package*.json ./
 
 # Install dependencies
-RUN npm install
+RUN npm ci --only=production
 
-# Copy the rest of the application (frontend files + backend code)
+# Copy the rest of the application
 COPY . .
 
-# Expose the port the app runs on
-EXPOSE 5000
+# Expose port (Cloud Run sets the PORT env var, typically to 8080)
+EXPOSE 8080
 
 # Start the server
-CMD ["node", "backend/server.js"]
+CMD ["npm", "start"]
