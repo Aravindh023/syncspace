@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncSpace - App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="app.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body class="app-body">
+    <!-- Auth Container -->
+    <div id="auth-container" class="auth-wrapper">
+        <div class="glass-panel auth-panel">
+            <div class="auth-header">
+                <i class="ri-pulse-line logo-icon"></i>
+                <h2>Welcome to SyncSpace</h2>
+                <p id="auth-subtitle">Sign in to collaborate</p>
+            </div>
+            
+            <form id="auth-form">
+                <div id="name-group" class="input-group hidden">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="name@company.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="auth-submit">Sign In</button>
+            </form>
+            
+            <div class="auth-switch">
+                <p id="auth-switch-text">Don't have an account? <a href="#" id="toggle-auth">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Container -->
+    <div id="dashboard-container" class="dashboard-wrapper hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <a href="#" class="logo">
+                    <i class="ri-pulse-line"></i>
+                    SyncSpace
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><i class="ri-dashboard-line"></i> Dashboard</li>
+                    <li><i class="ri-chat-3-line"></i> Messages</li>
+                    <li><i class="ri-kanban-view"></i> Workflows</li>
+                    <li><i class="ri-team-line"></i> Team</li>
+                </ul>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar"><i class="ri-user-smile-fill"></i></div>
+                <div class="user-info">
+                    <h4 id="user-name">User Name</h4>
+                    <span id="user-email">user@email.com</span>
+                </div>
+                <button id="logout-btn" class="icon-btn"><i class="ri-logout-box-r-line"></i></button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar glass-panel">
+                <div class="search-bar">
+                    <i class="ri-search-line"></i>
+                    <input type="text" placeholder="Search everywhere...">
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-outline" id="ai-suggest-btn" style="border-color: #06b6d4; color: #06b6d4;"><i class="ri-bard-fill"></i> AI Suggest Task</button>
+                    <button class="icon-btn"><i class="ri-notification-3-line"></i></button>
+                    <button class="btn btn-primary" id="new-task-btn"><i class="ri-add-line"></i> New Task</button>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Workflows -->
+                <div class="workflows-section glass-panel">
+                    <div class="section-heading">
+                        <h3>Team Workflows</h3>
+                    </div>
+                    <div class="kanban-board">
+                        <div class="kanban-col" id="col-todo">
+                            <h4>To Do <span class="badge">0</span></h4>
+                            <div class="kanban-cards" id="cards-todo"></div>
+                        </div>
+                        <div class="kanban-col" id="col-progress">
+                            <h4>In Progress <span class="badge">0</span></h4>
+                            <div class="kanban-cards" id="cards-progress"></div>
+                        </div>
+                        <div class="kanban-col" id="col-done">
+                            <h4>Done <span class="badge">0</span></h4>
+                            <div class="kanban-cards" id="cards-done"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat / Collaboration -->
+                <div class="chat-section glass-panel">
+                    <div class="section-heading" style="display:flex; justify-content:space-between; width:100%;">
+                        <h3>Team Chat <span class="live-dot"></span></h3>
+                        <button class="btn btn-outline btn-small" id="ai-summarize-btn" style="padding: 0.3rem 0.6rem; font-size: 0.8rem; border-color: #8b5cf6; color: #c4b5fd;"><i class="ri-bard-fill"></i> Summarize Thread</button>
+                    </div>
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Messages render here -->
+                    </div>
+                    <form class="chat-input-form" id="chat-form">
+                        <input type="text" id="chat-input" placeholder="Type a message..." required>
+                        <button type="submit" class="btn btn-primary"><i class="ri-send-plane-fill"></i></button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
